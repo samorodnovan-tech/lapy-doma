@@ -782,3 +782,33 @@ button.month-day:hover, button.month-day[aria-pressed=true] { background: #dce6d
   .bottom-nav { position: sticky; }
   .main-container { padding-bottom: 1.5rem; }
 }
+
+.install-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .625rem;
+  margin-top: 1.25rem;
+  padding: .875rem;
+  border: 1px solid #dfe6d9;
+  border-radius: 1rem;
+  background: #f2f5ec;
+}
+.install-panel p { color: var(--forest); font-size: .875rem; font-weight: 750; }
+.install-panel > .button { grid-column: 1 / -1; justify-self: start; min-height: 2.75rem; }
+.install-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .625rem;
+  background: var(--sage);
+  color: var(--forest);
+}
+.install-help { padding-left: 1.125rem; color: var(--muted); line-height: 1.55; }
+.install-help li + li { margin-top: .5rem; }
+
+@media (min-width: 480px) {
+  .install-panel { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .install-panel > .button { grid-column: auto; }
+}

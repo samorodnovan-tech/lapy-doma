@@ -5,6 +5,7 @@ import { DiaryPage } from './components/DiaryPage'
 import { Dialog } from './components/Dialog'
 import { FeedingForm } from './components/FeedingForm'
 import { HealthDialogs, type HealthModal } from './components/HealthDialogs'
+import { InstallPanel } from './components/InstallPanel'
 import { MapPage } from './components/MapPage'
 import { PetCard } from './components/PetCard'
 import { PetForm } from './components/PetForm'
@@ -209,6 +210,7 @@ export default function App() {
           </section>
         ))}
         {page === 'map' && <MapPage />}
+        <InstallPanel visible={page === 'today'} />
       </main>
 
       <nav className="bottom-nav" aria-label="Разделы приложения">

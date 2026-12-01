@@ -2,11 +2,13 @@ import { Component, lazy, Suspense, useCallback, useMemo, useRef, useState, type
 import { LocateFixed, MapPin, Route, ShoppingBasket } from 'lucide-react'
 import { alanyaShops, defaultDistrict, districts, type District, type PetShop } from '../data/alanyaShops'
 import { distanceLabel, distanceMeters, routeUrl } from '../geo'
+import { useOnline } from './useOnline'
 import { useLiveLocation } from './useLiveLocation'
 
 const ShopMap = lazy(() => import('./ShopMap').then(({ ShopMap }) => ({ default: ShopMap })))
 
 export function MapPage() {
+  const online = useOnline()
   const [district, setDistrict] = useState<District>(defaultDistrict)
   const [selected, setSelected] = useState<{ shop: PetShop }>()
   const { tracking, location, toggle } = useLiveLocation()
@@ -55,12 +57,17 @@ export function MapPage() {
       </div>
       <div className="map-layout">
         <div ref={mapRegion} className="map-region">
-          <MapLoadBoundary>
+          {online ? <MapLoadBoundary>
             <Suspense fallback={<div className="map-loading" role="status">Загружаем карту…</div>}>
               <ShopMap shops={shops} center={districts[district].center} position={nearAlanya ? position : undefined}
                 selected={selected} onSelect={selectShop} />
             </Suspense>
-          </MapLoadBoundary>
+          </MapLoadBoundary> : (
+            <div className="map-loading" role="status">
+              <MapPin size={24} aria-hidden="true" />
+              <p>Для карты и маршрута нужен интернет. Адреса магазинов доступны ниже.</p>
+            </div>
+          )}
         </div>
         <section className="health-sheet shop-list" aria-labelledby="shop-list-title">
           <h2 id="shop-list-title">{nearAlanya ? 'Ближайшие магазины' : 'Магазины'}</h2>
@@ -80,10 +87,10 @@ export function MapPage() {
                     </div>
                     {distance !== undefined && <p className="shop-distance"><MapPin size={16} aria-hidden="true" /> {distanceLabel(distance)}</p>}
                     <div className="shop-actions">
-                      <button className="button quiet" type="button" onClick={() => showOnMap(shop)} aria-label={`На карте: ${shop.name}`}>На карте</button>
-                      <a className="button secondary" href={routeUrl(shop)} target="_blank" rel="noreferrer" aria-label={`Маршрут: ${shop.name}`}>
+                      {online && <button className="button quiet" type="button" onClick={() => showOnMap(shop)} aria-label={`На карте: ${shop.name}`}>На карте</button>}
+                      {online && <a className="button secondary" href={routeUrl(shop)} target="_blank" rel="noreferrer" aria-label={`Маршрут: ${shop.name}`}>
                         <Route size={17} aria-hidden="true" /> Маршрут
-                      </a>
+                      </a>}
                     </div>
                   </li>
                 ))}
