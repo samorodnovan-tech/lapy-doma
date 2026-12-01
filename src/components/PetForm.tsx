@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Camera, Upload } from 'lucide-react'
 import { preparePhoto } from '../photo'
-import type { Pet, PetDetails, Species } from '../pets'
+import { parseWeight, type Pet, type PetDetails, type Species } from '../pets'
 import { Dialog } from './Dialog'
 
 export function PetForm({ pet, onClose, onSave }: {
@@ -38,15 +38,14 @@ export function PetForm({ pet, onClose, onSave }: {
     const name = String(data.get('name')).trim()
     const species = data.get('species') as Species
     const ageMonths = Number(data.get('years')) * 12 + Number(data.get('months'))
-    const rawWeight = String(data.get('weight')).trim().replace(',', '.')
-    const weight = Number(rawWeight)
+    const weight = parseWeight(String(data.get('weight')))
 
     if (!name) {
       setFieldError('Введите имя питомца.')
       event.currentTarget.querySelector<HTMLInputElement>('[name="name"]')?.focus()
       return
     }
-    if (!/^\d+(\.\d{1,2})?$/.test(rawWeight) || weight <= 0 || weight > 150) {
+    if (weight === null) {
       setFieldError('Введите вес от 0,01 до 150 кг. Можно использовать запятую.')
       event.currentTarget.querySelector<HTMLInputElement>('[name="weight"]')?.focus()
       return

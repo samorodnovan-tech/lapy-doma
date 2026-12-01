@@ -1,4 +1,4 @@
-import { CakeSlice, Cat, Dog, PawPrint, Pencil, Scale, Trash2, Utensils } from 'lucide-react'
+import { CakeSlice, Cat, Dog, NotebookPen, PawPrint, Pencil, Scale, Trash2, Utensils } from 'lucide-react'
 import { gramsLabel, mealCountLabel } from '../feeding'
 import { ageLabel, speciesLabel, weightLabel, type Pet } from '../pets'
 
@@ -53,6 +53,10 @@ export function PetCard({ pet, selected, onSelect, onFeeding, onEdit, onDelete }
             : 'Рассчитать порции'}</small>
         </span>
       </button>
+      <a className="feeding-link diary-link" href={`#diary/${encodeURIComponent(pet.id)}`}>
+        <span className="feeding-link-icon"><NotebookPen size={19} aria-hidden="true" /></span>
+        <strong>Дневник здоровья</strong>
+      </a>
       <button
         className={`button pick-pet${selected ? ' picked' : ''}`}
         type="button"

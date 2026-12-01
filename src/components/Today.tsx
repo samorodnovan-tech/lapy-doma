@@ -1,4 +1,6 @@
 import { CalendarDays, CalendarHeart, Cat, Check, Dog, PawPrint, Plus } from 'lucide-react'
+import { dateLabel } from '../dates'
+import { eventLabel, type CalendarEvent } from '../health'
 import { speciesLabel, type Pet } from '../pets'
 import { PetFacts, PetPhoto } from './PetCard'
 
@@ -15,9 +17,10 @@ export function NoPets({ onAdd }: { onAdd: () => void }) {
   )
 }
 
-export function Today({ selected, pets, onSelect, onOpen, onAdd }: {
+export function Today({ selected, pets, event, onSelect, onOpen, onAdd }: {
   selected?: Pet
   pets: Pet[]
+  event?: CalendarEvent
   onSelect: (pet: Pet) => void
   onOpen: () => void
   onAdd: () => void
@@ -74,10 +77,18 @@ export function Today({ selected, pets, onSelect, onOpen, onAdd }: {
               <h2 id="next-event">Ближайшее событие</h2>
               <div className="event-card">
                 <span className="event-icon"><CalendarHeart size={23} aria-hidden="true" /></span>
-                <div>
-                  <strong>Событий пока нет</strong>
-                  <p>Здесь появится ближайшая запись из календаря.</p>
-                </div>
+                {event ? (
+                  <div className="next-event-copy">
+                    <strong>{eventLabel[event.kind]}</strong>
+                    <p><time dateTime={event.date}>{dateLabel(event.date)}</time> · {event.record.petName}</p>
+                    <p>{event.record.vaccination.name}</p>
+                  </div>
+                ) : (
+                  <div>
+                    <strong>Событий пока нет</strong>
+                    <p>Добавьте прививку или визит в календаре.</p>
+                  </div>
+                )}
               </div>
             </section>
           </div>
