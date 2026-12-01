@@ -1,4 +1,5 @@
-import { CakeSlice, Cat, Dog, PawPrint, Pencil, Scale, Trash2 } from 'lucide-react'
+import { CakeSlice, Cat, Dog, PawPrint, Pencil, Scale, Trash2, Utensils } from 'lucide-react'
+import { gramsLabel, mealCountLabel } from '../feeding'
 import { ageLabel, speciesLabel, weightLabel, type Pet } from '../pets'
 
 export function PetPhoto({ pet, className = '' }: { pet: Pet; className?: string }) {
@@ -25,10 +26,11 @@ export function PetFacts({ pet }: { pet: Pet }) {
   )
 }
 
-export function PetCard({ pet, selected, onSelect, onEdit, onDelete }: {
+export function PetCard({ pet, selected, onSelect, onFeeding, onEdit, onDelete }: {
   pet: Pet
   selected: boolean
   onSelect: () => void
+  onFeeding: () => void
   onEdit: () => void
   onDelete: () => void
 }) {
@@ -42,6 +44,15 @@ export function PetCard({ pet, selected, onSelect, onEdit, onDelete }: {
         </div>
       </div>
       <PetFacts pet={pet} />
+      <button className="feeding-link" type="button" onClick={onFeeding}>
+        <span className="feeding-link-icon"><Utensils size={19} aria-hidden="true" /></span>
+        <span>
+          <strong>Кормление</strong>
+          <small>{pet.feeding
+            ? `${gramsLabel(pet.feeding.dailyHundredths)} в день · ${mealCountLabel(pet.feeding.meals)}`
+            : 'Рассчитать порции'}</small>
+        </span>
+      </button>
       <button
         className={`button pick-pet${selected ? ' picked' : ''}`}
         type="button"

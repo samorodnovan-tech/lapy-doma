@@ -1,4 +1,5 @@
 import { demoPets } from './data/demoPets'
+import { isFeedingPlan } from './feeding'
 import type { Pet } from './pets'
 
 export type PetState = { pets: Pet[]; selectedId: string | null }
@@ -24,7 +25,9 @@ export function loadState(): { state: PetState; error: string } {
     if (stored === null) return { state: { pets: demoPets, selectedId: demoPets[0].id }, error: '' }
     const parsed = JSON.parse(stored)
     if (!Array.isArray(parsed?.pets) || !parsed.pets.every(validPet)) throw new Error()
-    const state: PetState = { pets: parsed.pets, selectedId: parsed.selectedId }
+    const pets = parsed.pets.map(({ feeding, ...pet }: Pet) =>
+      isFeedingPlan(feeding) ? { ...pet, feeding } : pet)
+    const state: PetState = { pets, selectedId: parsed.selectedId }
     return { state: { ...state, selectedId: activePet(state)?.id ?? null }, error: '' }
   } catch {
     return {

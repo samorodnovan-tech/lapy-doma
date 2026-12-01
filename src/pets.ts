@@ -1,3 +1,5 @@
+import type { FeedingPlan } from './feeding'
+
 export type Species = 'cat' | 'dog'
 
 export type PetDetails = {
@@ -11,6 +13,7 @@ export type PetDetails = {
 export type Pet = PetDetails & {
   id: string
   demo?: boolean
+  feeding?: FeedingPlan
 }
 
 export const speciesLabel = { cat: 'Кошка', dog: 'Собака' }

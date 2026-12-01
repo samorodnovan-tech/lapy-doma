@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { CalendarDays, House, MapPin, PawPrint, Plus, Sparkles } from 'lucide-react'
 import { Dialog } from './components/Dialog'
+import { FeedingForm } from './components/FeedingForm'
 import { PetCard } from './components/PetCard'
 import { PetForm } from './components/PetForm'
 import { NoPets, Today } from './components/Today'
+import type { FeedingPlan } from './feeding'
 import type { Pet, PetDetails } from './pets'
 import { activePet, loadState, saveState, type PetState } from './storage'
 
@@ -15,7 +17,7 @@ const sections = [
 ] as const
 
 type Page = (typeof sections)[number]['key']
-type Modal = { type: 'add' } | { type: 'clear' } | { type: 'edit'; pet: Pet } | { type: 'delete'; pet: Pet }
+type Modal = { type: 'add' } | { type: 'clear' } | { type: 'edit'; pet: Pet } | { type: 'delete'; pet: Pet } | { type: 'feeding'; pet: Pet }
 
 function currentPage(): Page {
   return sections.find(({ key }) => '#' + key === window.location.hash)?.key ?? 'today'
@@ -69,6 +71,13 @@ export default function App() {
       ? state.pets.map((existing) => existing.id === id ? pet : existing)
       : [...state.pets, pet]
     const saved = persist({ pets, selectedId: edited ? selected?.id ?? id : id })
+    if (saved) setModal(null)
+    return saved
+  }
+
+  function saveFeeding(id: string, feeding: FeedingPlan) {
+    const pets = state.pets.map((pet) => pet.id === id ? { ...pet, feeding } : pet)
+    const saved = persist({ ...state, pets })
     if (saved) setModal(null)
     return saved
   }
@@ -139,6 +148,7 @@ export default function App() {
               <div className="profiles">
                 {state.pets.map((pet) => (
                   <PetCard key={pet.id} pet={pet} selected={selected?.id === pet.id} onSelect={() => selectPet(pet)}
+                    onFeeding={() => showModal({ type: 'feeding', pet })}
                     onEdit={() => showModal({ type: 'edit', pet })} onDelete={() => showModal({ type: 'delete', pet })} />
                 ))}
               </div>
@@ -170,6 +180,9 @@ export default function App() {
 
       {(modal?.type === 'add' || modal?.type === 'edit') && (
         <PetForm pet={modal.type === 'edit' ? modal.pet : undefined} onClose={() => setModal(null)} onSave={savePet} />
+      )}
+      {modal?.type === 'feeding' && (
+        <FeedingForm pet={modal.pet} onClose={() => setModal(null)} onSave={(plan) => saveFeeding(modal.pet.id, plan)} />
       )}
       {(modal?.type === 'clear' || modal?.type === 'delete') && (
         <Dialog title={modal.type === 'clear' ? 'Очистить демо-данные?' : `Удалить карточку «${modal.pet.name}»?`} onClose={() => setModal(null)}>
