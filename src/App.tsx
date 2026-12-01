@@ -5,6 +5,7 @@ import { DiaryPage } from './components/DiaryPage'
 import { Dialog } from './components/Dialog'
 import { FeedingForm } from './components/FeedingForm'
 import { HealthDialogs, type HealthModal } from './components/HealthDialogs'
+import { MapPage } from './components/MapPage'
 import { PetCard } from './components/PetCard'
 import { PetForm } from './components/PetForm'
 import { NoPets, Today } from './components/Today'
@@ -207,16 +208,7 @@ export default function App() {
             <a className="button primary" href="#pets">К питомцам</a>
           </section>
         ))}
-        {page === 'map' && (
-          <>
-            <div className="page-heading"><h1>Карта</h1></div>
-            <section className="empty-state">
-              <span className="empty-icon"><MapPin size={32} aria-hidden="true" /></span>
-              <h2>Здесь будет карта зоомагазинов</h2>
-              <p>Этот раздел появится на одном из следующих этапов.</p>
-            </section>
-          </>
-        )}
+        {page === 'map' && <MapPage />}
       </main>
 
       <nav className="bottom-nav" aria-label="Разделы приложения">
